@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  approval-service:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./approval.db
+      - AUTH_ENABLED=false
+    volumes:
+      - approval_data:/app
+
+volumes:
+  approval_data:
